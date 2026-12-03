@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>تابلت المدرسة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font-family:system-ui,Tahoma,sans-serif;user-select:none}
+#wall{position:fixed;inset:0;z-index:0;overflow:hidden}
+#wall.g{background-size:300% 300%;animation:gp 14s ease infinite}
+#wall.g.s{animation:none}
+#wall img,#wall video{width:100%;height:100%;object-fit:cover}
+#wall.k img,#wall.k video{animation:kb 30s ease-in-out infinite alternate}
+@keyframes gp{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes kb{to{transform:scale(1.2) translate(2%,2%)}}
+#scr{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.25);overflow:auto;padding:16px}
+button,input{font:inherit}
+.b{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;padding:12px 20px;border-radius:14px;cursor:pointer;margin:5px;backdrop-filter:blur(8px)}
+.b:active{background:rgba(255,255,255,.35)}
+.b.p{background:#04d361;color:#000;border:0;font-weight:700}
+.inp{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;padding:12px;border-radius:12px;width:min(320px,90%);text-align:center;margin:6px;user-select:text}
+.card{background:rgba(20,20,26,.72);backdrop-filter:blur(14px);border-radius:20px;padding:22px;text-align:center;max-width:94%;width:420px}
+#top{position:fixed;top:0;inset-inline:0;display:flex;justify-content:center;padding:14px;z-index:5}
+#top .b{font-size:20px;padding:14px 44px}
+.big{font-size:72px;font-weight:200;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;width:min(900px,100%)}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:14px}
+.ic i{font-style:normal;font-size:44px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border-radius:22px;backdrop-filter:blur(8px)}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:10px;justify-content:center;margin-top:10px}
+.pad button{height:62px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.2);border:0;color:#fff}
+.dots{height:26px;letter-spacing:8px;font-size:24px}
+.pat{display:grid;grid-template-columns:repeat(3,76px);margin:14px auto;width:228px;touch-action:none}
+.dot{height:76px;display:flex;align-items:center;justify-content:center}
+.dot:after{content:"";width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.55);transition:.15s}
+.dot.on:after{background:#04d361;transform:scale(1.7)}
+#win{position:fixed;inset:0;z-index:10;background:rgba(14,14,18,.96);display:flex;flex-direction:column}
+#win[hidden],#ring[hidden],.hid{display:none!important}
+#win header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1b1b22}
+#win header b{flex:1}
+#wm{flex:1;overflow:auto;padding:14px;position:relative}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.it{position:relative;background:#24242c;border-radius:14px;overflow:hidden;height:140px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:13px;text-align:center}
+.it img,.it video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.it small{position:absolute;bottom:0;inset-inline:0;background:rgba(0,0,0,.6);padding:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.it .x{position:absolute;top:4px;inset-inline-start:4px;background:rgba(200,30,30,.9);border:0;color:#fff;border-radius:50%;width:28px;height:28px;z-index:2}
+#view{position:fixed;inset:0;z-index:20;background:#000;display:flex;align-items:center;justify-content:center}
+#view>img,#view>video,#view>iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
+#view .cl{position:absolute;top:8px;inset-inline-end:8px;z-index:3;opacity:.7}
+#ring{position:fixed;inset:0;z-index:50;background:#c00;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px}
+.row{display:flex;align-items:center;gap:8px;background:#24242c;border-radius:12px;padding:10px;margin:8px 0}
+.row span{flex:1}
+.sw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px}
+.sw i{width:54px;height:54px;border-radius:14px;cursor:pointer;border:2px solid #fff6}
+.t{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000c;padding:10px 20px;border-radius:20px;z-index:99}
+h3{margin:6px 0 12px}
+#sb{position:fixed;top:0;inset-inline:0;height:28px;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:13px;pointer-events:none;text-shadow:0 0 4px #0008}
+#nav{position:fixed;bottom:0;inset-inline:0;height:46px;z-index:30;display:flex;justify-content:center;gap:80px;align-items:center;background:rgba(0,0,0,.3);backdrop-filter:blur(10px)}
+#nav button{background:0;border:0;color:#fff;font-size:22px;width:60px;height:40px}
+#scr{padding:30px 16px 52px}#win{padding:28px 0 46px}
+.lk{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:100px;touch-action:none;background:rgba(0,0,0,.15)}
+.lk .big{font-size:110px;font-weight:300;line-height:1.1}
+.ai{font-style:normal;font-size:40px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;border-radius:26%;overflow:hidden;flex-shrink:0}
+.ai img{width:100%;height:100%;object-fit:cover}
+.row .ai{width:48px;height:48px;font-size:26px}
+.cl.r{inset-inline-end:76px}
+#win.pop{animation:pop .32s cubic-bezier(.2,.8,.2,1)}
+#win.out{animation:out .2s ease-in forwards}
+@keyframes pop{from{transform:scale(.12);opacity:0;border-radius:60px}}
+@keyframes out{to{transform:scale(.12);opacity:0;border-radius:60px}}
+#view{animation:vp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes vp{from{transform:scale(.4);opacity:0}}
+#wm>*{animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+.ai{transition:transform .15s}.ic:active .ai{transform:scale(.86)}
+select.inp{background:#222}
+body.bold,body.bold *{font-weight:700!important}
+body.hc .card,body.hc .row,body.hc .it{background:#000!important;border:2px solid #fff}
+body.nm *{animation:none!important;transition:none!important}
+#scr>*{animation:pp .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pp{from{transform:scale(.9);opacity:0}}
+#scr>.sh{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+.lk{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}.lk.dr{transition:none}
+.lk.up{transform:translateY(-100%)!important;opacity:0!important}
+.ic{animation:ip .38s both cubic-bezier(.2,.8,.2,1)}
+@keyframes ip{from{transform:scale(.4) translateY(26px);opacity:0}}
+.grid.go .ic{opacity:0;transition:opacity .2s;animation:none}.grid.go .ic.sel{opacity:1;transform:scale(1.5);transition:transform .26s}
+.hm{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:60px 16px;touch-action:none}
+.dock{display:flex;gap:18px;background:rgba(255,255,255,.2);backdrop-filter:blur(16px);padding:12px 20px;border-radius:32px;margin-top:10px}
+#drawer{position:fixed;inset:0;z-index:3;background:rgba(10,10,16,.84);backdrop-filter:blur(24px);padding:36px 16px 56px;overflow:auto;transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center}
+#drawer.open{transform:none}
+.dh{width:60px;height:6px;border-radius:3px;background:#fff6;margin:4px 0 10px;flex-shrink:0}
+#edge{position:fixed;width:30px;z-index:35;touch-action:none}
+#edge:after{content:"";position:absolute;top:35%;bottom:35%;left:11px;right:11px;background:#fff6;border-radius:6px}
+#cp{position:fixed;top:40px;bottom:56px;width:min(340px,86vw);z-index:36;background:rgba(24,24,32,.93);backdrop-filter:blur(20px);border-radius:26px;padding:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow:auto}
+#cp.right{right:8px;transform:translateX(110%)}#cp.left{left:8px;transform:translateX(-110%)}#cp.open{transform:none}
+#cps{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.25)}
+.tls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tl{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:18px;padding:14px 4px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}.tl span{font-size:26px}
+.hud{position:absolute;top:8px;inset-inline-start:8px;z-index:3;background:#0008;padding:4px 10px;border-radius:12px;font-size:12px}
+.cl.m{inset-inline-end:240px}
+.mp{position:absolute;top:58px;inset-inline-end:8px;z-index:3;background:#000c;padding:8px;border-radius:14px;display:flex;flex-direction:column}
+#dim,#nl{position:fixed;inset:0;z-index:60;pointer-events:none}#dim{background:#000;opacity:0}#nl{background:rgba(255,130,0,.18);display:none}
+</style>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</head>
+<body>
+<div id="wall"></div>
+<div id="scr"></div>
+<div id="win" hidden><header><button class="b" id="back">→ رجوع</button><b id="wt"></b><button class="b" id="wfs">⛶</button></header><div id="wm"></div></div>
+<div id="ring" hidden><div>⏰</div><div id="rl"></div><button class="b p" id="rs">إيقاف</button></div>
+<div id="sb"><span id="sbt"></span><span>📶 🔋<span id="bat"></span></span></div><div id="nav"><button id="nr">▥</button><button id="nh">○</button><button id="nbk">‹</button></div>
+<div id="dim"></div><div id="nl"></div>
+<script id="emb" type="application/json"></script>
+<script>
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s),E=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e};
+const hash=s=>{let h=5381;for(const c of 'x'+s)h=(h*33)^c.charCodeAt(0);return(h>>>0).toString(36)};
+const toast=m=>{const e=E('div',{className:'t'},m);document.body.append(e);setTimeout(()=>e.remove(),2200)};
+const fs=e=>{try{(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}};
+let U=JSON.parse(localStorage.tb_users||'[]'),cur=null;
+const saveU=()=>localStorage.tb_users=JSON.stringify(U);
+/* ---------- تخزين الملفات (IndexedDB) ---------- */
+const dbp=new Promise(r=>{const q=indexedDB.open('tabdb',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>r(q.result)});
+const tx=async(m,f)=>{const d=await dbp;return new Promise(r=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>r(q&&q.result)})};
+const put=o=>tx('readwrite',s=>s.put(o)),del=id=>tx('readwrite',s=>s.delete(id)),all=()=>tx('readonly',s=>s.getAll()),get=id=>tx('readonly',s=>s.get(id));
+/* ---------- الخلفية ---------- */
+const PRE=['linear-gradient(135deg,#0f2027,#2c5364,#0f2027)','linear-gradient(135deg,#42275a,#734b6d,#42275a)','linear-gradient(135deg,#134e5e,#71b280,#134e5e)','linear-gradient(135deg,#ff512f,#dd2476,#ff512f)','linear-gradient(135deg,#1e3c72,#2a5298,#1e3c72)','linear-gradient(135deg,#000,#434343,#000)'];
+async function applyWp(u){const w=$('#wall');w.replaceChildren();w.className='';w.style.background='';
+ const wp=u?u.wp:{p:0,anim:true,blob:''},rec=wp.blob&&await get(wp.blob);
+ if(rec){const url=URL.createObjectURL(rec.b);w.append(rec.b.type.startsWith('video')?E('video',{src:url,autoplay:true,loop:true,muted:true,playsInline:true}):E('img',{src:url}));if(wp.anim)w.className='k'}
+ else{w.style.backgroundImage=PRE[wp.p||0];w.className='g'+(wp.anim?'':' s')}}
+function wpPicker(u,box){box.replaceChildren(E('h3',{},'الخلفية'));
+ const sw=E('div',{className:'sw'});PRE.forEach((g,i)=>sw.append(E('i',{style:'background:'+g,onclick:()=>{u.wp.p=i;u.wp.blob='';saveU();applyWp(u)}})));
+ const f=E('input',{type:'file',accept:'image/*,video/*',className:'hid',onchange:async()=>{const x=f.files[0];if(!x)return;await put({id:'wp'+u.id,u:u.id,k:'w',n:x.name,b:x});u.wp.blob='wp'+u.id;saveU();applyWp(u)}});
+ const an=E('input',{type:'checkbox',checked:u.wp.anim,onchange:()=>{u.wp.anim=an.checked;saveU();applyWp(u)}});
+ box.append(sw,E('button',{className:'b',onclick:()=>f.click()},'🖼️ صورة/فيديو من الجهاز'),f,E('label',{},an,' خلفية متحركة'))}
+/* ---------- أدوات القفل ---------- */
+function lockInput(t,cb){
+ if(t==='password'){const i=E('input',{type:'password',className:'inp',placeholder:'كلمة السر'});const go=()=>{if(i.value.length>=4){cb(i.value);i.value=''}else toast('٤ أحرف على الأقل')};i.onkeydown=e=>e.key==='Enter'&&go();return E('div',{},i,E('br'),E('button',{className:'b p',onclick:go},'تأكيد'))}
+ if(t==='pattern'){const g=E('div',{className:'pat'});let seq=[],on=false;const ds=[...Array(9)].map((_,i)=>{const d=E('div',{className:'dot'});d.dataset.i=i;g.append(d);return d});
+  const hit=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);if(x&&x.classList.contains('dot')&&!seq.includes(x.dataset.i)){seq.push(x.dataset.i);x.classList.add('on')}};
+  g.onpointerdown=e=>{on=true;seq=[];ds.forEach(d=>d.classList.remove('on'));hit(e)};g.onpointermove=e=>on&&hit(e);
+  g.onpointerup=g.onpointercancel=()=>{if(!on)return;on=false;const s=seq.join(''),n=seq.length;setTimeout(()=>ds.forEach(d=>d.classList.remove('on')),350);n>=4?cb(s):toast('اربط ٤ نقاط على الأقل')};return g}
+ let v='';const dots=E('div',{className:'dots'}),pad=E('div',{className:'pad'});
+ const up=()=>dots.textContent='●'.repeat(v.length);
+ [1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].forEach(k=>pad.append(E('button',{onclick:()=>{if(k==='⌫')v=v.slice(0,-1);else if(k==='✓'){if(v.length>=4){const s=v;v='';cb(s)}else toast('٤ أرقام على الأقل')}else v+=k;up()}},k)));
+ return E('div',{},dots,pad)}
+function lockSetup(box,done,msg='اختر نوع القفل'){box.replaceChildren(E('h3',{},msg));
+ [['none','بدون قفل'],['pin','رقم سري PIN'],['password','كلمة سر'],['pattern','نمط']].forEach(([t,n])=>box.append(E('button',{className:'b',onclick:()=>t==='none'?done({t,h:''}):ask(t)},n)));
+ const ask=t=>{box.replaceChildren(E('h3',{},'أدخل الرمز'),lockInput(t,s=>{box.replaceChildren(E('h3',{},'أعد إدخال الرمز للتأكيد'),lockInput(t,s2=>s2===s?done({t,h:hash(s)}):(toast('غير متطابق، حاول مرة أخرى'),lockSetup(box,done,msg))))}))}}
+/* ---------- الشاشات ---------- */
+const show=(...k)=>$('#scr').replaceChildren(...k);
+function welcome(){applyWp(null);$('#top')&&$('#top').remove();
+ const top=E('div',{id:'top'},E('button',{className:'b p',onclick:()=>{fs(document.documentElement);$('#top').remove();U.length?users():setup()}},'تسجيل الدخول'));
+ document.body.append(top);show(E('p',{className:'big'},'📱'),E('h2',{},'تابلت المدرسة'),E('p',{},'اضغط تسجيل الدخول في أعلى الشاشة للبدء'))}
+function users(){cur=null;edge();applyWp(null);const g=E('div',{className:'grid'});
+ U.forEach((u,k)=>g.append(E('div',{className:'ic',style:'animation-delay:'+k*60+'ms',onclick:e=>{g.classList.add('go');e.currentTarget.classList.add('sel');setTimeout(()=>lockScreen(u),280)}},E('i',{className:'ai',style:'background:'+gcol(u.id)},'👤'),u.name)));
+ g.append(E('div',{className:'ic',onclick:setup},E('i',{className:'ai',style:'background:#555'},'➕'),'مستخدم جديد'));show(E('h2',{},'من يستخدم التابلت؟'),g)}
+function lockScreen(u){cur=null;edge();$('#win').hidden=true;document.querySelectorAll('#view,#drawer,#cp,#cps').forEach(x=>x.remove());applyWp(u);let y=null;
+ const el=E('div',{className:'lk'},E('div',{className:'dt'}),E('p',{className:'big clk'}),E('div',{style:'margin-top:auto;margin-bottom:70px;text-align:center'},E('div',{style:'font-size:34px'},'⌃'),'اسحب لأعلى للفتح'));
+ const go=()=>{el.classList.remove('dr');el.classList.add('up');setTimeout(()=>u.lock.t==='none'?(cur=u,home()):auth(u),260)};
+ el.onpointerdown=e=>{y=e.clientY;el.classList.add('dr')};
+ el.onpointermove=e=>{if(y===null)return;const d=Math.min(0,e.clientY-y);el.style.transform='translateY('+d+'px)';el.style.opacity=1+d/500};
+ el.onpointerup=e=>{if(y===null)return;const d=e.clientY-y;y=null;el.classList.remove('dr');if(d<-80||Math.abs(d)<8)go();else{el.style.transform='';el.style.opacity=''}};
+ show(el);tick()}
+function auth(u){const msg=E('div',{style:'height:22px'});const card=E('div',{className:'card'},E('div',{style:'font-size:44px'},'👤'),E('h3',{},u.name),msg,lockInput(u.lock.t,s=>{if(hash(s)===u.lock.h){cur=u;home()}else{msg.textContent='❌ الرمز غير صحيح';card.classList.add('sh');setTimeout(()=>card.classList.remove('sh'),400)}}),E('button',{className:'b',onclick:()=>lockScreen(u)},'إلغاء'),E('button',{className:'b',onclick:users},'تبديل المستخدم'));show(card)}
+function setup(){const u={id:Date.now().toString(36),name:'',lock:{t:'none',h:''},wp:{p:0,anim:true,blob:''}};const box=E('div',{className:'card'});show(box);applyWp(u);
+ const s1=()=>{const i=E('input',{className:'inp',placeholder:'اسمك'});box.replaceChildren(E('h2',{},'👋 مرحباً! لنجهز التابلت'),E('p',{},'مثل هاتف جديد، سنضبط الإعدادات خطوة بخطوة'),i,E('br'),E('button',{className:'b p',onclick:()=>{if(!i.value.trim())return toast('اكتب اسمك');u.name=i.value.trim();s2()}},'التالي'))};
+ const s2=()=>lockSetup(box,l=>{u.lock=l;s3()},'🔒 قفل الشاشة');
+ const s3=()=>{const w=E('div');wpPicker(u,w);box.replaceChildren(w,E('button',{className:'b p',onclick:()=>{U.push(u);saveU();cur=u;home()}},'إنهاء ✓'))};s1()}
+function tick(){const d=new Date(),t=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});document.querySelectorAll('.clk,#sbt').forEach(e=>e.textContent=t);document.querySelectorAll('.dt').forEach(e=>e.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}))}
+navigator.getBattery&&navigator.getBattery().then(b=>{const u=()=>$('#bat').textContent=' '+Math.round(b.level*100)+'%';u();b.onlevelchange=u});tick();
+setInterval(tick,1000);
+const APPS=[['🖼️','الصور','#e8478b',m=>lib('p',m)],['🎬','الفيديو','#e5453a',m=>lib('v',m)],['🎮','الألعاب','#7a4cff',m=>lib('g',m)],['🌐','المتصفح','#2f80ed',browser],['📻','الراديو','#10a37f',radio],['⏰','المنبه','#f2994a',alarms],['📁','الملفات','#f5a623',fman],['⚙️','الإعدادات','#6b7280',settings]];
+const ico=(e,c,ic)=>E('i',{className:'ai',style:ic?'background:none':'background:'+c},ic?E('img',{src:ic}):e);
+const gcol=s=>'hsl('+(parseInt(hash(s),36)%360)+',60%,42%)';
+const mine=async()=>(await all()).filter(x=>x.u===cur.id&&x.k==='g');
+const DOCK=['الألعاب','المتصفح','الملفات','الإعدادات'];
+function home(){applyWp(cur);edge();document.querySelectorAll('#drawer').forEach(x=>x.remove());
+ const dock=E('div',{className:'dock'});APPS.filter(a=>DOCK.includes(a[1])).forEach(([e,n,c,f],k)=>dock.append(E('div',{className:'ic',style:'animation-delay:'+k*70+'ms',onclick:ev=>win(n,f,ev.currentTarget)},ico(e,c),n)));
+ const el=E('div',{className:'hm'},E('p',{className:'big clk'}),E('p',{className:'dt'}),E('div',{},E('button',{className:'b',onclick:()=>lockScreen(cur)},'🔒 قفل'),E('button',{className:'b',onclick:users},'🔁 تبديل المستخدم')),E('div',{style:'margin-top:auto;text-align:center;opacity:.8;font-size:13px'},'⌃ اسحب لأعلى لعرض كل التطبيقات'),dock);
+ let y=null;el.onpointerdown=e=>y=e.clientY;el.onpointerup=e=>{if(y!==null&&y-e.clientY>60)drawer();y=null};show(el);tick()}
+function win(t,f,el){const w=$('#win');$('#wt').textContent=t;if(el){const r=el.getBoundingClientRect();w.style.transformOrigin=(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px'}w.hidden=false;w.classList.remove('out','pop');void w.offsetWidth;w.classList.add('pop');const m=$('#wm');m.replaceChildren();m.style.cssText='';f(m)}
+$('#back').onclick=()=>{const w=$('#win');if(w.hidden)return;w.classList.remove('pop');w.classList.add('out');setTimeout(()=>{w.hidden=true;w.classList.remove('out');$('#wm').replaceChildren()},200)};
+$('#wfs').onclick=()=>fs(document.documentElement);
+/* ---------- المكتبات: صور / فيديو / ألعاب ---------- */
+const ACC={p:'image/*',v:'video/*',g:'.html,.htm,text/html'};
+async function lib(k,box){box=box||$('#wm');if(k==='g')return games(box);const f=E('input',{type:'file',multiple:true,accept:ACC[k],className:'hid',onchange:async()=>{for(const x of f.files)await put({id:cur.id+Date.now()+Math.random(),u:cur.id,k,n:x.name,t:Date.now(),b:k==='g'?new Blob([x],{type:'text/html'}):x});toast('تم الحفظ داخل التطبيق');lib(k,box)}});
+ const lg=E('div',{className:'lg'});box.replaceChildren(E('button',{className:'b p',onclick:()=>f.click()},'➕ إضافة'+(k==='g'?' ملفات HTML':'')),f,lg);
+ const items=(await all()).filter(x=>x.u===cur.id&&x.k===k);if(!items.length)lg.append(E('p',{},'لا توجد ملفات بعد'));
+ items.forEach(it=>{const url=URL.createObjectURL(it.b);const th=k==='p'?E('img',{src:url}):k==='v'?E('video',{src:url+'#t=1',preload:'metadata',muted:true}):E('div',{style:'font-size:44px'},'🎮');
+  lg.append(E('div',{className:'it',onclick:()=>open(k,url)},th,E('small',{},it.n),E('button',{className:'x',onclick:async e=>{e.stopPropagation();if(confirm('حذف '+it.n+'؟')){await del(it.id);lib(k,box)}}},'✕')))})}
+function open(k,url){const v=E('div',{id:'view'});const c=E('button',{className:'b cl',onclick:()=>{v.remove();document.fullscreenElement&&document.exitFullscreen()}},'✕ إغلاق');
+ v.append(k==='p'?E('img',{src:url}):k==='v'?E('video',{src:url,controls:true,autoplay:true}):E('iframe',{src:url,allow:'fullscreen;autoplay;gamepad;pointer-lock',sandbox:'allow-scripts allow-same-origin allow-pointer-lock allow-forms'}),c);document.body.append(v);fs(v)}
+/* ---------- المتصفح المعزول ---------- */
+function browser(m){m.style.cssText='padding:8px;display:flex;flex-direction:column';
+ const i=E('input',{className:'inp',style:'width:42%',placeholder:'اكتب موقعاً أو كلمة بحث'}),st=E('div',{style:'font-size:12px;text-align:center;opacity:.85;min-height:16px'});
+ const fr=E('iframe',{style:'flex:1;min-height:0;width:100%;border:0;background:#fff;border-radius:10px;margin-top:4px'});
+ const PX=()=>[localStorage.tb_px,'https://api.allorigins.win/raw?url={u}','https://corsproxy.io/?{u}','https://api.codetabs.com/v1/proxy?quest={u}'].filter(Boolean);
+ const tmo=(u,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal})};
+ const via=async u=>{for(const p of PX()){try{const r=await tmo(p.includes('{u}')?p.replace('{u}',encodeURIComponent(u)):p+encodeURIComponent(u),12000);if(!r.ok)continue;const t=await r.text();if(/<html|<body|<!doctype/i.test(t))return t}catch(e){}}};
+ const guard=u=>'<base href="'+u.replace(/"/g,'%22')+'"><script>var B='+JSON.stringify(u)+';addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!/^(javascript|#|mailto|tel)/.test(a.getAttribute("href"))){e.preventDefault();parent.postMessage({tbgo:a.href},"*")}},true);addEventListener("submit",function(e){e.preventDefault();var f=e.target,u=new URL(f.getAttribute("action")||B,B);new FormData(f).forEach(function(v,k){u.searchParams.set(k,v)});parent.postMessage({tbgo:u.href},"*")},true)<\/script>';
+ const page=(t,u)=>{t=t.replace(/<meta[^>]+http-equiv=["']?content-security-policy[^>]*>/gi,'');const g=guard(u);return /<head[^>]*>/i.test(t)?t.replace(/<head[^>]*>/i,x=>x+g):g+t};
+ const norm=v=>/^https?:\/\//.test(v)?v:/^[^\s]+\.[a-z]{2,}(\/|$)/i.test(v)?'https://'+v:'https://html.duckduckgo.com/html/?q='+encodeURIComponent(v);
+ const go=async v=>{v=(v||i.value).trim();if(!v)return;const u=norm(v);i.value=u;fr.setAttribute('sandbox','allow-scripts allow-forms');st.textContent='⏳ جاري التحميل...';
+  const t=await via(u);if(t){fr.srcdoc=page(t,u);st.textContent='✓ تم التحميل عبر وسيط';return}
+  try{const r=await tmo('https://r.jina.ai/'+u,15000);if(r.ok){const x=await r.text();fr.srcdoc='<meta charset=utf-8><body dir=auto style="font:16px system-ui;padding:14px;white-space:pre-wrap;line-height:1.7">'+x.replace(/</g,'&lt;');st.textContent='📖 وضع القراءة (نص فقط)';return}}catch(e){}
+  st.textContent='❌ تعذر التحميل. جرّب 🌍 أو ↗ أو ⚙️ وسيطك الخاص'};
+ const onmsg=e=>{if(!fr.isConnected)return removeEventListener('message',onmsg);if(e.source===fr.contentWindow&&e.data&&e.data.tbgo)go(e.data.tbgo)};addEventListener('message',onmsg);
+ i.onkeydown=e=>e.key==='Enter'&&go();
+ const direct=()=>{const u=norm(i.value.trim());fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads');fr.removeAttribute('srcdoc');fr.src=u;st.textContent='🌍 تحميل مباشر — لو ظهرت الصفحة فاضية فالموقع يمنع العرض'};
+ m.append(E('div',{style:'text-align:center'},i,E('button',{className:'b p',onclick:()=>go()},'اذهب'),E('button',{className:'b',onclick:direct},'🌍'),E('button',{className:'b',onclick:()=>window.open(norm(i.value.trim()||'ar.wikipedia.org'),'_blank','noopener')},'↗'),E('button',{className:'b',onclick:()=>{const p=prompt('رابط الوسيط الخاص بك (استخدم {u} مكان الرابط)',localStorage.tb_px||'');if(p!==null){localStorage.tb_px=p.trim();toast('تم الحفظ')}}},'⚙️')),st,fr);go('ar.wikipedia.org')}
+/* ---------- الراديو ---------- */
+const radioA=E('audio',{controls:true,style:'width:100%;margin-top:14px'});
+function radio(m){const st=E('p',{},'اختر محطة للبدء');const S=[['🕋 إذاعة القرآن الكريم - القاهرة','https://stream.radiojar.com/8s5u5tpdtwzuv'],['🇸🇦 إذاعة القرآن الكريم - السعودية','https://stream.radiojar.com/0tpy1h0kxtzuv']];
+ const c=E('div',{className:'card',style:'margin:auto'},E('h3',{},'📻 الراديو'));S.forEach(([n,u])=>c.append(E('button',{className:'b p',style:'display:block;width:100%',onclick:()=>{radioA.src=u;radioA.play().then(()=>st.textContent='البث يعمل الآن',()=>st.textContent='اضغط Play يدوياً (يحتاج إنترنت)')}},n)));c.append(st,radioA);m.append(c)}
+/* ---------- المنبه ---------- */
+const AK=u=>'al_'+u;const getA=u=>JSON.parse(localStorage[AK(u)]||'[]');const setA=(u,a)=>localStorage[AK(u)]=JSON.stringify(a);
+function alarms(m){const t=E('input',{type:'time',className:'inp',value:'07:00'}),l=E('input',{className:'inp',placeholder:'اسم المنبه (اختياري)'}),ls=E('div');
+ const draw=()=>{ls.replaceChildren();getA(cur.id).forEach((a,i)=>{const on=E('input',{type:'checkbox',checked:a.on,onchange:()=>{const A=getA(cur.id);A[i].on=on.checked;setA(cur.id,A)}});ls.append(E('div',{className:'row'},E('b',{style:'font-size:24px'},a.t),E('span',{},a.l||'منبه'),on,E('button',{className:'b',onclick:()=>{const A=getA(cur.id);A.splice(i,1);setA(cur.id,A);draw()}},'🗑️')))})};
+ m.append(E('div',{className:'card',style:'margin:auto'},E('h3',{},'⏰ منبه جديد'),t,l,E('button',{className:'b p',onclick:()=>{const A=getA(cur.id);A.push({t:t.value,l:l.value,on:true});setA(cur.id,A);draw()}},'إضافة'),E('p',{style:'font-size:12px;opacity:.7'},'يعمل والتطبيق مفتوح (حتى والشاشة مقفلة)'),ls));draw()}
+let ac,osc,last='';
+setInterval(()=>{const n=new Date(),hm=n.toTimeString().slice(0,5),key=n.toDateString()+hm;if(key===last||n.getSeconds()>5)return;
+ for(const u of U)for(const a of getA(u.id))if(a.on&&a.t===hm){last=key;ring(a.l||'المنبه');return}},1000);
+function ring(l){$('#rl').textContent=l;$('#ring').hidden=false;try{ac=ac||new AudioContext();const loop=()=>{if($('#ring').hidden)return;const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+.25);setTimeout(loop,500)};ac.resume();loop()}catch(e){}}
+$('#rs').onclick=()=>$('#ring').hidden=true;
+/* ---------- الإعدادات ---------- */
+/* ---------- متصفح الملفات ---------- */
+const CAT={p:['🖼️','صور'],v:['🎬','فيديو'],a:['🎵','صوت'],d:['📄','مستندات'],g:['🎮','ألعاب'],z:['🗜️','مضغوطات'],o:['📦','أخرى']};
+const cat=r=>{const t=r.b.type||'',n=r.n.toLowerCase();if(r.k==='g'||/\.html?$/.test(n))return'g';if(t.startsWith('image/'))return'p';if(t.startsWith('video/')||/\.(mp4|webm|mkv|mov)$/.test(n))return'v';if(t.startsWith('audio/')||/\.(mp3|wav|ogg|m4a|aac)$/.test(n))return'a';if(t.startsWith('text/')||/\.(pdf|docx?|xlsx?|pptx?|txt|csv|rtf|odt)$/.test(n))return'd';if(/\.(zip|rar|7z|tar|gz)$/.test(n))return'z';return'o'};
+const dl=r=>E('a',{href:URL.createObjectURL(r.b),download:r.n}).click();
+function openRec(r){const c=cat(r),url=URL.createObjectURL(r.b);if(c==='p'||c==='v')open(c,url);else if(c==='g')play(r);else if(c==='a'){const v=E('div',{id:'view'},E('audio',{src:url,controls:true,autoplay:true,style:'width:80%'}),E('button',{className:'b cl',onclick:()=>v.remove()},'✕'));document.body.append(v)}else dl(r)}
+async function fman(m){let cf='',so='t',q='';
+ const fi=E('input',{type:'file',multiple:true,className:'hid',onchange:async()=>{for(const x of fi.files){const c=cat({n:x.name,b:x,k:''});await put({id:cur.id+Date.now()+Math.random(),u:cur.id,k:c==='p'||c==='v'?c:'f',n:x.name,b:x,t:Date.now()})}toast('تم الحفظ');fman(m)}});
+ const rs=(await all()).filter(x=>x.u===cur.id&&x.k!=='w'),ch=E('div',{className:'sw'}),ls=E('div');
+ const se=E('select',{className:'inp',style:'width:auto',onchange:()=>{so=se.value;draw()}},...[['t','الأحدث'],['n','الاسم'],['s','الحجم'],['c','النوع']].map(([v,l])=>E('option',{value:v},l)));
+ const sr=E('input',{className:'inp',placeholder:'🔍 بحث',style:'width:40%',oninput:()=>{q=sr.value;draw()}});
+ const draw=()=>{ch.replaceChildren(E('button',{className:'b'+(cf?'':' p'),onclick:()=>{cf='';draw()}},'الكل ('+rs.length+' • '+sz(rs.reduce((a,x)=>a+x.b.size,0))+')'),...Object.entries(CAT).map(([c,[e,n]])=>{const l=rs.filter(x=>cat(x)===c);return l.length?E('button',{className:'b'+(cf===c?' p':''),onclick:()=>{cf=c;draw()}},e+' '+n+' ('+l.length+')'):null}).filter(Boolean));
+  const l=rs.filter(x=>(!cf||cat(x)===cf)&&x.n.toLowerCase().includes(q.toLowerCase()));
+  l.sort((a,b)=>so==='n'?a.n.localeCompare(b.n):so==='s'?b.b.size-a.b.size:so==='c'?cat(a).localeCompare(cat(b)):(b.t||0)-(a.t||0));
+  ls.replaceChildren(...(l.length?l.map(x=>E('div',{className:'row',onclick:()=>openRec(x)},E('i',{className:'ai',style:'background:#333'},CAT[cat(x)][0]),E('span',{},x.n),E('small',{},sz(x.b.size)),E('button',{className:'b',onclick:e=>{e.stopPropagation();dl(x)}},'⬇'),E('button',{className:'b',onclick:async e=>{e.stopPropagation();if(confirm('حذف '+x.n+'؟')){await del(x.id);fman(m)}}},'🗑️'))):[E('p',{},'لا توجد ملفات')]))};
+ m.replaceChildren(E('div',{style:'text-align:center'},E('button',{className:'b p',onclick:()=>fi.click()},'➕ إضافة ملفات'),fi,se,sr),ch,ls);draw()}
+/* ---------- الإعدادات (مرتبة مثل الهاتف) ---------- */
+const ACC0=()=>JSON.parse(localStorage.tb_acc||'{}');
+function accApply(){const a=ACC0(),c=document.body.classList;c.toggle('bold',!!a.bold);c.toggle('hc',!!a.hc);c.toggle('nm',!!a.nm);document.body.style.zoom=a.z||1}
+const SET=[['👤','المستخدم','#3b82f6',setUser],['🖼️','الخلفية والعرض','#ec4899',setDisp],['🔒','القفل وكلمة المرور','#10b981',setLock],['♿','إمكانية الوصول','#8b5cf6',setAcc],['🎛️','لوحة التحكم','#0ea5e9',setCp],['📱','التطبيقات','#f59e0b',m=>appsList(m)],['💾','التخزين','#06b6d4',setStore],['🔋','البطارية','#84cc16',setBat],['ℹ️','حول الجهاز','#6b7280',setAbout],['♻️','النسخ الاحتياطي والضبط','#ef4444',setReset]];
+function settings(m){m.replaceChildren(E('h3',{},'⚙️ الإعدادات'),E('div',{className:'row'},ico('👤','#3b82f6'),E('span',{},cur.name),E('small',{},'المستخدم الحالي')),...SET.map(([e,n,c,f])=>E('div',{className:'row',style:'cursor:pointer',onclick:()=>spage(m,n,f)},ico(e,c),E('span',{},n),'‹')))}
+function spage(m,n,f){const b=E('div');m.replaceChildren(E('button',{className:'b',onclick:()=>settings(m)},'→ الإعدادات'),E('h3',{},n),b);f(b,m)}
+const delUser=async()=>{if(!confirm('حذف المستخدم وكل ملفاته؟'))return;for(const f of await all())if(f.u===cur.id)await del(f.id);U=U.filter(x=>x!==cur);saveU();delete localStorage[AK(cur.id)];cur=null;$('#win').hidden=true;U.length?users():setup()};
+function setUser(b){const i=E('input',{className:'inp',value:cur.name});b.append(E('div',{className:'card',style:'margin:auto'},i,E('br'),E('button',{className:'b p',onclick:()=>{cur.name=i.value.trim()||cur.name;saveU();toast('تم الحفظ')}},'حفظ الاسم'),E('button',{className:'b',onclick:()=>{$('#win').hidden=true;users()}},'🔁 تبديل / إضافة مستخدم'),E('button',{className:'b',onclick:delUser},'🗑️ حذف هذا المستخدم')))}
+function setDisp(b){const w=E('div');wpPicker(cur,w);b.append(w)}
+function setLock(b){const T={none:'بدون',pin:'رقم PIN',password:'كلمة سر',pattern:'نمط'},lk=E('div');
+ const ch=()=>lockSetup(lk,l=>{cur.lock=l;saveU();lk.replaceChildren(E('p',{},'✓ تم تغيير القفل'))});
+ b.append(E('p',{},'القفل الحالي: '+T[cur.lock.t]),E('button',{className:'b p',onclick:()=>cur.lock.t==='none'?ch():lk.replaceChildren(E('h3',{},'أدخل الرمز الحالي'),lockInput(cur.lock.t,s=>hash(s)===cur.lock.h?ch():toast('الرمز غير صحيح')))},'تغيير القفل'),lk)}
+function setAcc(b){const a=ACC0(),sv=()=>{localStorage.tb_acc=JSON.stringify(a);accApply()};
+ const tg=(k,n)=>{const c=E('input',{type:'checkbox',checked:!!a[k],onchange:()=>{a[k]=c.checked;sv()}});return E('div',{className:'row'},E('span',{},n),c)};
+ const z=E('input',{type:'range',min:1,max:1.4,step:.1,value:a.z||1,onchange:()=>{a.z=+z.value;sv()}});
+ b.append(E('div',{className:'row'},E('span',{},'حجم العرض'),z),tg('bold','نص عريض'),tg('hc','تباين عالٍ'),tg('nm','تقليل الحركة والأنيميشن'))}
+async function setStore(b,m){const rs=(await all()).filter(x=>x.u===cur.id),t={};rs.forEach(x=>{const c=x.k==='w'?'o':cat(x);t[c]=(t[c]||0)+x.b.size});
+ const e=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():{};
+ b.append(E('p',{},'مساحة المستخدم: '+sz(rs.reduce((a,x)=>a+x.b.size,0))+(e.quota?' • المتبقي للمتصفح: '+sz(e.quota-e.usage):'')),...Object.entries(t).map(([c,n])=>E('div',{className:'row'},E('span',{},CAT[c][0]+' '+CAT[c][1]),E('small',{},sz(n)))),E('button',{className:'b p',onclick:()=>fman(m)},'📁 فتح الملفات'))}
+function setBat(b){if(!navigator.getBattery)return b.append(E('p',{},'المتصفح لا يوفر معلومات البطارية'));navigator.getBattery().then(x=>b.append(E('div',{className:'card',style:'margin:auto'},E('p',{className:'big'},Math.round(x.level*100)+'%'),E('p',{},x.charging?'⚡ قيد الشحن':'🔋 غير موصول بالشاحن'))))}
+function setAbout(b){const n=navigator,c=n.connection||{};[['النظام',/Android/.test(n.userAgent)?'أندرويد':n.platform],['الشاشة',screen.width+'×'+screen.height+' @'+devicePixelRatio+'x'],['الذاكرة',n.deviceMemory?n.deviceMemory+' GB':'غير معروف'],['المعالج',(n.hardwareConcurrency||'؟')+' أنوية'],['الشبكة',n.onLine?'متصل'+(c.effectiveType?' ('+c.effectiveType+')':''):'غير متصل'],['اللغة',n.language],['المتصفح',(n.userAgent.match(/(Chrome|Firefox|Safari|Edg)\/[\d.]+/)||[''])[0]],['المستخدمون',U.length]].forEach(([k,v])=>b.append(E('div',{className:'row'},E('span',{},k),E('small',{},String(v)))))}
+function setReset(b){b.append(E('button',{className:'b p',onclick:exportCopy},'💾 حفظ نسخة محمولة (تحوي كل الملفات)'),E('button',{className:'b',onclick:async()=>{if(!confirm('إعادة ضبط المصنع؟ سيُحذف كل شيء'))return;for(const f of await all())await del(f.id);localStorage.clear();location.reload()}},'♻️ إعادة ضبط المصنع'))}
+/* ---------- نظام الألعاب: تثبيت + تسجيل الشاشة + معلومات التطبيق ---------- */
+async function games(box){const f=E('input',{type:'file',multiple:true,accept:ACC.g,className:'hid',onchange:async()=>{for(const x of f.files)await install(x);games(box)}});
+ const lg=E('div',{className:'lg'});box.replaceChildren(E('button',{className:'b p',onclick:()=>f.click()},'➕ تثبيت لعبة HTML'),E('button',{className:'b',onclick:()=>appsList(box)},'⚙️ إدارة التطبيقات'),E('button',{className:'b',onclick:cleanRam},'🧹 تنظيف الذاكرة'),f,modeBar(),lg);
+ const gs=await mine();if(!gs.length)lg.append(E('p',{},'لا توجد ألعاب مثبتة'));
+ gs.forEach(x=>lg.append(E('div',{className:'it',onclick:()=>play(x)},ico('🎮',gcol(x.id),x.ic),E('small',{},x.n))))}
+async function install(x){const h=await x.text(),m=h.match(/<link[^>]+rel=["'][^"']*icon[^"']*["'][^>]*href=["'](data:image[^"']+)["']/i)||h.match(/<link[^>]+href=["'](data:image[^"']+)["'][^>]*rel=["'][^"']*icon/i);
+ const t=(h.match(/<title[^>]*>([^<]*)/i)||[])[1],n=(t&&t.trim())||x.name.replace(/\.html?$/i,'');
+ await put({id:cur.id+'g'+Date.now()+Math.random(),u:cur.id,k:'g',n,b:new Blob([h],{type:'text/html'}),ic:m?m[1]:'',t:Date.now()});toast(m?'تم تثبيت '+n:'ثُبّتت بدون أيقونة، غيّرها من الإعدادات ← التطبيقات')}
+const MODES={eco:['🔋 توفير',{fps:30,s:.75,hide:true}],bal:['⚖️ متوازن',{fps:0,s:1}],perf:['🚀 أداء',{fps:0,s:1,hide:true,pause:true}]};
+let gm=localStorage.tb_gm||'bal';window.__gm=Object.assign({},MODES[gm][1]);
+const BOOST='<script>(function(){var w=window,raf=w.requestAnimationFrame.bind(w),caf=w.cancelAnimationFrame.bind(w),last=0,n=0,map={};w.__f=0;w.requestAnimationFrame=function(cb){var id=++n,t=function(ts){var g=parent.__gm||{},iv=g.fps?1000/g.fps:0;if(ts!==last&&iv&&ts-last<iv-2){map[id]=raf(t);return}if(ts!==last){last=ts;w.__f++}delete map[id];cb(ts)};map[id]=raf(t);return id};w.cancelAnimationFrame=function(id){caf(map[id]);delete map[id]};try{var b=w.devicePixelRatio;Object.defineProperty(w,"devicePixelRatio",{configurable:true,get:function(){return b*((parent.__gm||{}).s||1)}})}catch(e){}})()<\/script>';
+const inj=h=>/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,x=>x+BOOST):/<html[^>]*>/i.test(h)?h.replace(/<html[^>]*>/i,x=>x+BOOST):BOOST+h;
+function setMode(k){gm=k;localStorage.tb_gm=k;const c=MODES[k][1];window.__gm=Object.assign({},c);const g=!!$('#view'),wv=$('#wall video');$('#wall').style.display=g&&c.hide?'none':'';if(wv)g&&c.hide?wv.pause():wv.play();if(g&&c.pause)radioA.pause()}
+function cleanRam(){const a=performance.memory&&performance.memory.usedJSHeapSize,wv=$('#wall video');radioA.pause();wv&&wv.pause();toast('🧹 أُوقف الراديو وفيديو الخلفية'+(a?' • الذاكرة الحالية '+sz(a):''))}
+function modeBar(){const d=E('div',{className:'sw'}),dr=()=>d.replaceChildren(...Object.entries(MODES).map(([k,[n]])=>E('button',{className:'b'+(gm===k?' p':''),onclick:()=>{setMode(k);dr()}},n)));dr();return d}
+async function play(rec){const fr=E('iframe',{srcdoc:inj(await rec.b.text()),allow:'fullscreen;autoplay;gamepad;pointer-lock'});fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals');
+ const hud=E('div',{className:'hud'},'…'),mp=E('div',{className:'mp hid'});
+ const v=E('div',{id:'view'},fr,E('button',{className:'b cl',onclick:()=>{stopRec();v.remove()}},'✕'),recBtn(fr),E('button',{className:'b cl m',onclick:()=>mp.classList.toggle('hid')},'⚡'),hud,mp);
+ mp.append(...Object.entries(MODES).map(([k,[n]])=>E('button',{className:'b',onclick:()=>{setMode(k);mp.classList.add('hid')}},n)),E('button',{className:'b',onclick:cleanRam},'🧹 تنظيف الذاكرة'));
+ document.body.append(v);fs(v);setMode(gm);let f0=0;
+ const t=setInterval(()=>{if(!v.isConnected){clearInterval(t);$('#wall').style.display='';const wv=$('#wall video');wv&&wv.play();return}try{const f=fr.contentWindow.__f||0,m=performance.memory;hud.textContent=(f-f0)+' FPS • '+MODES[gm][0]+(m?' • '+sz(m.usedJSHeapSize):'');f0=f}catch(e){}},1000)}
+/* ---------- درج التطبيقات + لوحة التحكم الجانبية ---------- */
+async function drawer(){if($('#drawer'))return;const gs=await mine(),d=E('div',{id:'drawer'}),g=E('div',{className:'grid'}),q=E('input',{className:'inp',placeholder:'🔍 بحث عن تطبيق'});
+ const items=[...APPS.map(([e,n,c,f])=>({n,mk:()=>ico(e,c),f:ev=>win(n,f,ev.currentTarget)})),...gs.map(x=>({n:x.n,mk:()=>ico('🎮',gcol(x.id),x.ic),f:()=>play(x)}))];
+ const draw=()=>{g.replaceChildren();items.filter(a=>a.n.includes(q.value)).forEach((a,k)=>g.append(E('div',{className:'ic',style:'animation-delay:'+k*25+'ms',onclick:ev=>{a.f(ev);closeDr(true)}},a.mk(),a.n)))};
+ let y=null;d.onpointerdown=e=>y=e.clientY;d.onpointerup=e=>{if(y!==null&&d.scrollTop===0&&e.clientY-y>90)closeDr();y=null};
+ q.oninput=draw;d.append(E('div',{className:'dh',onclick:()=>closeDr()}),q,g);draw();document.body.append(d);void d.offsetWidth;d.classList.add('open')}
+const closeDr=now=>{const d=$('#drawer');if(!d)return;d.classList.remove('open');setTimeout(()=>d.remove(),now?0:300)};
+const CPS=()=>JSON.parse(localStorage.tb_cp||'{"s":"right","p":"mid"}');
+function edge(){document.querySelectorAll('#edge').forEach(x=>x.remove());if(!cur)return;const c=CPS();if(c.s==='off')return;
+ const e=E('div',{id:'edge'});e.style.cssText=(c.s==='left'?'left:0':'right:0')+';top:'+({top:'8%',mid:'30%',bot:'55%',all:'8%'}[c.p])+';height:'+(c.p==='all'?'84%':'35%');
+ let x=null;e.onpointerdown=ev=>{x=ev.clientX;e.setPointerCapture(ev.pointerId)};e.onpointerup=ev=>{if(x===null)return;const d=ev.clientX-x;x=null;if(Math.abs(d)>40)cpOpen(c.s)};document.body.append(e)}
+let bri=1,nlOn=false;
+function cpClose(){const c=$('#cp');if(!c)return;c.classList.remove('open');const s=$('#cps');s&&s.remove();setTimeout(()=>c.remove(),300)}
+function cpOpen(side){if($('#cp'))return;const ks=Object.keys(MODES),tile=(i,n,f)=>E('button',{className:'tl',onclick:f},E('span',{},i),n),sl=(i,v,f)=>E('div',{className:'row'},i,E('input',{type:'range',min:0,max:1,step:.05,value:v,style:'flex:1',oninput:e=>f(+e.target.value)}));
+ const c=E('div',{id:'cp',className:side},E('div',{className:'tls'},
+  tile('🔒','قفل',()=>{cpClose();lockScreen(cur)}),tile('🔁','تبديل المستخدم',()=>{cpClose();$('#win').hidden=true;users()}),tile('⛶','ملء الشاشة',()=>document.fullscreenElement?document.exitFullscreen():fs(document.documentElement)),
+  tile('🌙','إضاءة ليلية',()=>{nlOn=!nlOn;$('#nl').style.display=nlOn?'block':'none'}),tile('🚀','وضع اللعب',()=>{setMode(ks[(ks.indexOf(gm)+1)%ks.length]);toast(MODES[gm][0])}),tile('⚙️','الإعدادات',()=>{cpClose();win('الإعدادات',settings)})),
+  sl('☀️',bri,v=>{bri=v;$('#dim').style.opacity=(1-v)*.8}),sl('🔊',radioA.volume,v=>radioA.volume=v));
+ document.body.append(E('div',{id:'cps',onclick:cpClose}),c);void c.offsetWidth;c.classList.add('open')}
+function setCp(b){const c=CPS(),sv=()=>{localStorage.tb_cp=JSON.stringify(c);edge()};
+ const sel=(k,o)=>{const s=E('select',{className:'inp',style:'width:auto',onchange:()=>{c[k]=s.value;sv()}},...o.map(([v,l])=>E('option',{value:v,selected:c[k]===v},l)));return s};
+ b.append(E('p',{},'اسحب أفقياً من المنطقة الظاهرة على حافة الشاشة لفتح لوحة التحكم'),E('div',{className:'row'},E('span',{},'جهة اللوحة'),sel('s',[['right','يمين'],['left','يسار'],['off','إيقاف']])),E('div',{className:'row'},E('span',{},'مكانها على الحافة'),sel('p',[['top','أعلى'],['mid','وسط'],['bot','أسفل'],['all','كل الحافة']])))}
+let mr,chunks;
+function recBtn(fr){const b=E('button',{className:'b cl r'},'⏺ تسجيل الشاشة');b.onclick=async()=>{if(mr&&mr.state==='recording')return stopRec();
+ try{let s;if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+  else{const c=[...fr.contentDocument.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];s=c.captureStream(30)}
+  chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  mr.onstop=async()=>{s.getTracks().forEach(t=>t.stop());b.textContent='⏺ تسجيل الشاشة';await put({id:cur.id+'r'+Date.now(),u:cur.id,k:'v',n:'تسجيل شاشة '+new Date().toLocaleString('ar-EG')+'.webm',b:new Blob(chunks,{type:'video/webm'})});toast('حُفظ التسجيل في تطبيق الفيديو')};
+  mr.start();b.textContent='⏹ إيقاف التسجيل'}catch(e){toast('التسجيل غير متاح لهذه اللعبة، استخدم مسجل سامسونج من لوحة الإعدادات السريعة')}};return b}
+const stopRec=()=>mr&&mr.state==='recording'&&mr.stop();
+const sz=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';
+async function appsList(m){const gs=await mine();m.replaceChildren(E('h3',{},'📱 التطبيقات'));
+ APPS.forEach(([e,n,c])=>m.append(E('div',{className:'row'},ico(e,c),E('span',{},n),E('small',{},'نظام'))));
+ gs.forEach(x=>m.append(E('div',{className:'row',onclick:()=>appInfo(x,m)},ico('🎮',gcol(x.id),x.ic),E('span',{},x.n),E('small',{},sz(x.b.size)+(x.ic?'':' • بدون أيقونة')))))}
+function appInfo(x,m){const f=E('input',{type:'file',accept:'image/*',className:'hid',onchange:async()=>{if(!f.files[0])return;x.ic=await b64(f.files[0]);await put(x);appInfo(x,m)}});
+ m.replaceChildren(E('div',{className:'card',style:'margin:auto'},ico('🎮',gcol(x.id),x.ic),E('h3',{},x.n),E('p',{},'المساحة: '+sz(x.b.size)+' • ثُبّتت: '+new Date(x.t||0).toLocaleDateString('ar-EG')),
+  E('button',{className:'b p',onclick:()=>play(x)},'▶ فتح'),E('button',{className:'b',onclick:()=>f.click()},'🖼️ تغيير الأيقونة'),f,
+  E('button',{className:'b',onclick:()=>{const n=prompt('الاسم الجديد',x.n);if(n){x.n=n;put(x).then(()=>appInfo(x,m))}}},'✏️ تغيير الاسم'),
+  E('button',{className:'b',onclick:async()=>{if(confirm('إلغاء تثبيت '+x.n+'؟')){await del(x.id);appsList(m)}}},'🗑️ إلغاء التثبيت'),
+  E('button',{className:'b',onclick:()=>appsList(m)},'رجوع')))}
+/* ---------- نسخة محمولة: تدمج البيانات داخل الملف نفسه ---------- */
+const b64=b=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(b)});
+async function exportCopy(){toast('جاري التجهيز...');const files=[];for(const f of await all())files.push({id:f.id,u:f.u,k:f.k,n:f.n,ic:f.ic,t:f.t,d:await b64(f.b)});
+ const al={};U.forEach(u=>al[u.id]=getA(u.id));const data=JSON.stringify({U,al,files}).replace(/</g,'\\u003c');
+ const html=SRC.replace(/<script id="emb"[^>]*>[\s\S]*?<\/script>/,()=>'<script id="emb" type="application/json">'+data+'<\/script>');
+ const a=E('a',{href:URL.createObjectURL(new Blob([html],{type:'text/html'})),download:'school-tablet.html'});a.click()}
+async function importEmb(){const t=$('#emb').textContent.trim();if(!t||localStorage.tb_users)return;try{const d=JSON.parse(t);U=d.U;saveU();for(const u in d.al)setA(u,d.al[u]);for(const f of d.files)await put({id:f.id,u:f.u,k:f.k,n:f.n,ic:f.ic,t:f.t,b:await(await fetch(f.d)).blob()})}catch(e){}}
+$('#nbk').onclick=()=>{if($('#cp'))return cpClose();const v=$('#view');if(v){stopRec();v.remove()}else if($('#drawer'))closeDr();else if(!$('#win').hidden)$('#back').click()};
+$('#nh').onclick=()=>{if(!cur)return;cpClose();const v=$('#view');if(v){stopRec();v.remove()}if($('#drawer')){closeDr();return}if(!$('#win').hidden)$('#back').click();home()};
+$('#nr').onclick=()=>toast('التطبيقات الأخيرة غير متاحة بعد');
+accApply();importEmb().then(welcome);
+</script>
+</body>
+</html>
