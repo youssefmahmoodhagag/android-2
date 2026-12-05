@@ -176,7 +176,7 @@ function setup(){const u={id:Date.now().toString(36),name:'',lock:{t:'none',h:''
 function tick(){const d=new Date(),t=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});document.querySelectorAll('.clk,#sbt').forEach(e=>e.textContent=t);document.querySelectorAll('.dt').forEach(e=>e.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}))}
 navigator.getBattery&&navigator.getBattery().then(b=>{const u=()=>$('#bat').textContent=' '+Math.round(b.level*100)+'%';u();b.onlevelchange=u});tick();
 setInterval(tick,1000);
-const APPS=[['🖼️','الصور','#e8478b',m=>lib('p',m)],['🎬','الفيديو','#e5453a',m=>lib('v',m)],['🎮','الألعاب','#7a4cff',m=>lib('g',m)],['🌐','المتصفح','#2f80ed',browser],['📻','الراديو','#10a37f',radio],['⏰','المنبه','#f2994a',alarms],['🎵','الأغاني','#ef4444',music],['📷','الكاميرا','#14b8a6',camera],['📞','الهاتف','#22c55e',phone],['📁','الملفات','#f5a623',fman],['⚙️','الإعدادات','#6b7280',settings]];
+const APPS=[['🖼️','الصور','#e8478b',m=>lib('p',m)],['🎬','الفيديو','#e5453a',m=>lib('v',m)],['🎮','الألعاب','#7a4cff',m=>lib('g',m)],['🌐','المتصفح','#2f80ed',browser],['📻','الراديو','#10a37f',radio],['⏰','المنبه','#f2994a',alarms],['🎵','الأغاني','#ef4444',music],['📷','الكاميرا','#14b8a6',camera],['📞','الهاتف','#22c55e',phone],['📁','الملفات','#f5a623',fman],['⚙️','الإعدادات','#6b7280',settings],['🔴','تسجيل الشاشة','#e53935',recApp]];
 const ico=(e,c,ic)=>E('i',{className:'ai',style:ic?'background:none':'background:'+c},ic?E('img',{src:ic}):e);
 const gcol=s=>'hsl('+(parseInt(hash(s),36)%360)+',60%,42%)';
 const mine=async()=>(await all()).filter(x=>x.u===cur.id&&x.k==='g');
@@ -211,16 +211,10 @@ function browser(m){m.style.cssText='padding:8px;display:flex;flex-direction:col
   const t=await via(u);if(t){fr.srcdoc=page(t,u);st.textContent='✓ تم التحميل عبر وسيط';return}
   try{const r=await tmo('https://r.jina.ai/'+u,15000);if(r.ok){const x=await r.text();fr.srcdoc='<meta charset=utf-8><body dir=auto style="font:16px system-ui;padding:14px;white-space:pre-wrap;line-height:1.7">'+x.replace(/</g,'&lt;');st.textContent='📖 وضع القراءة (نص فقط)';return}}catch(e){}
   st.textContent='❌ تعذر التحميل. جرّب 🌍 أو ↗ أو ⚙️ وسيطك الخاص'};
- const onmsg=e=>{if(!fr.isConnected)return removeEventListener('message',onmsg);if(e.source===fr.contentWindow&&e.data&&e.data.tbgo)go(e.data.tbgo)};addEventListener('message',onmsg);const bfs=()=>{if(BFS&&BFS.isConnected)return BFS.click();const o=fr.style.cssText,x=E('button',{className:'b',style:'position:fixed;top:34px;inset-inline-end:8px;z-index:27;margin:0;padding:6px 12px;font-size:13px;background:rgba(0,0,0,.6)',onclick:()=>{fr.style.cssText=o;x.remove();BFS=null;rb.style.cssText=''}},'✕ خروج');BFS=x;fr.style.cssText='position:fixed;top:28px;bottom:46px;inset-inline:0;width:100%;height:calc(100% - 74px);z-index:26;border:0;background:#fff';rb.style.cssText='position:fixed;top:34px;inset-inline-end:130px;z-index:27;margin:0;padding:6px 12px;font-size:13px;background:rgba(0,0,0,.6)';m.append(x)};
- const rb=E('button',{className:'b',textContent:BREC?'⏹ إيقاف':'⏺ تسجيل',onclick:()=>brec()});
- const sv=async(b,x)=>{await put({id:cur.id+'s'+Date.now(),u:cur.id,k:'v',n:'تسجيل شاشة '+new Date().toLocaleString('ar-EG')+x,b,t:Date.now()});toast('🎬 حُفظ في الفيديو')};
- const brec=async()=>{if(BREC){BREC=0;rb.textContent='⏺ تسجيل';try{if(BMR){BMR.stop();BMR=null;return}const n=(await(await fetch('/rec/stop')).text()).trim();if(!/\.mp4$/.test(n))throw 0;await sv(await(await fetch('/rec/'+n)).blob(),'.mp4')}catch(e){toast('تعذر حفظ التسجيل')}return}
-  try{if(location.hostname==='appassets.androidplatform.net'){if((await(await fetch('/rec/start')).text()).trim()!=='ok')throw 0}
-   else{const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true}),ch=[];BMR=new MediaRecorder(s);BMR.ondataavailable=e=>e.data.size&&ch.push(e.data);BMR.onstop=()=>{s.getTracks().forEach(t=>t.stop());sv(new Blob(ch,{type:'video/webm'}),'.webm')};s.getVideoTracks()[0].onended=()=>BREC&&rb.click();BMR.start()}
-   BREC=1;rb.textContent='⏹ إيقاف'}catch(e){BMR=null;toast('تسجيل الشاشة غير مدعوم هنا')}};
+ const onmsg=e=>{if(!fr.isConnected)return removeEventListener('message',onmsg);if(e.source===fr.contentWindow&&e.data&&e.data.tbgo)go(e.data.tbgo)};addEventListener('message',onmsg);const bfs=()=>{if(BFS&&BFS.isConnected)return BFS.click();const o=fr.style.cssText,x=E('button',{className:'b',style:'position:fixed;top:34px;inset-inline-end:8px;z-index:27;margin:0;padding:6px 12px;font-size:13px;background:rgba(0,0,0,.6)',onclick:()=>{fr.style.cssText=o;x.remove();BFS=null}},'✕ خروج');BFS=x;fr.style.cssText='position:fixed;top:28px;bottom:46px;inset-inline:0;width:100%;height:calc(100% - 74px);z-index:26;border:0;background:#fff';m.append(x)};
  i.onkeydown=e=>e.key==='Enter'&&go();
  const direct=()=>{const u=norm(i.value.trim());fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads');fr.removeAttribute('srcdoc');fr.src=u;st.textContent='🌍 تحميل مباشر — لو ظهرت الصفحة فاضية فالموقع يمنع العرض'};
- m.append(E('div',{style:'text-align:center'},i,E('button',{className:'b p',onclick:()=>go()},'اذهب'),E('button',{className:'b',onclick:direct},'🌍'),E('button',{className:'b',onclick:()=>window.open(norm(i.value.trim()||'ar.wikipedia.org'),'_blank','noopener')},'↗'),E('button',{className:'b',onclick:()=>{const p=prompt('رابط الوسيط الخاص بك (استخدم {u} مكان الرابط)',localStorage.tb_px||'');if(p!==null){localStorage.tb_px=p.trim();toast('تم الحفظ')}}},'⚙️'),E('button',{className:'b',onclick:bfs},'⛶'),rb),st,fr);go('ar.wikipedia.org')}
+ m.append(E('div',{style:'text-align:center'},i,E('button',{className:'b p',onclick:()=>go()},'اذهب'),E('button',{className:'b',onclick:direct},'🌍'),E('button',{className:'b',onclick:()=>window.open(norm(i.value.trim()||'ar.wikipedia.org'),'_blank','noopener')},'↗'),E('button',{className:'b',onclick:()=>{const p=prompt('رابط الوسيط الخاص بك (استخدم {u} مكان الرابط)',localStorage.tb_px||'');if(p!==null){localStorage.tb_px=p.trim();toast('تم الحفظ')}}},'⚙️'),E('button',{className:'b',onclick:bfs},'⛶')),st,fr);go('ar.wikipedia.org')}
 /* ---------- الراديو ---------- */
 const radioA=E('audio',{controls:true,style:'width:100%;margin-top:14px'});
 function radio(m){const st=E('p',{},'اختر محطة للبدء');const S=[['🕋 إذاعة القرآن الكريم - القاهرة','https://stream.radiojar.com/8s5u5tpdtwzuv'],['🇸🇦 إذاعة القرآن الكريم - السعودية','https://stream.radiojar.com/0tpy1h0kxtzuv']];
@@ -445,8 +439,23 @@ async function exportCopy(){toast('جاري التجهيز...');const files=[];f
 async function importEmb(){const t=$('#emb').textContent.trim();if(!t||localStorage.tb_users)return;try{const d=JSON.parse(t);U=d.U;saveU();for(const u in d.al)setA(u,d.al[u]);for(const f of d.files)await put({id:f.id,u:f.u,k:f.k,n:f.n,ic:f.ic,t:f.t,kd:f.kd,lrc:f.lrc,b:await(await fetch(f.d)).blob()})}catch(e){}}
 $('#nbk').onclick=()=>{if(rcClose())return;if($('#cp'))return cpClose();if(BFS&&BFS.isConnected)return BFS.click();const v=$('#view');if(v){stopRec();v.remove()}else if($('#drawer'))closeDr();else if(!$('#win').hidden)$('#back').click()};
 $('#nh').onclick=()=>{if(!cur)return;rcClose();cpClose();const v=$('#view');if(v){stopRec();v.remove()}if($('#drawer')){closeDr();return}if(!$('#win').hidden)$('#back').click();home()};
+/* ---------- تسجيل الشاشة ---------- */
+function recApp(m){const NAT=location.hostname==='appassets.androidplatform.net',q=async c=>(await(await fetch('/rec/'+c)).text()).trim();
+ let s='idle',t0=0,mr=null,ch=[],iv;
+ const tm=E('p',{style:'font-size:46px;margin:6px 0'},'00:00'),st=E('p',{style:'min-height:48px;line-height:1.7;opacity:.9'}),btn=E('button',{className:'b p',style:'display:block;width:100%;font-size:20px;padding:16px'});
+ const card=E('div',{className:'card',style:'margin:auto;text-align:center;max-width:460px'},E('h3',{},'🔴 تسجيل الشاشة'),tm,btn,st,E('small',{style:'opacity:.7'},'يسجّل كل ما يظهر على الشاشة (بدون صوت). ابدأ، اشتغل في أي مكان، ثم ارجع هنا واضغط إيقاف ليُحفظ الفيديو على الجهاز.'));
+ const p2=n=>String(n).padStart(2,'0');
+ const draw=()=>{const on=s.startsWith('recording'),x=Math.floor((Date.now()-t0)/1000);btn.disabled=s==='asking'||s==='saving';btn.textContent=on?'⏹ إيقاف وحفظ':'⏺ ابدأ التسجيل';tm.textContent=on?p2(Math.floor(x/60))+':'+p2(x%60):'00:00';
+  st.textContent=on?'🔴 جاري التسجيل... تقدر تخرج وتشتغل وترجع هنا للإيقاف':s==='asking'?'اضغط «ابدأ الآن» في النافذة اللي ظهرت':s==='saving'?'⏳ جاري الحفظ...':s==='denied'?'❌ لم يتم السماح بالتسجيل':s.startsWith('saved:')?'✅ تم الحفظ على الجهاز (Movies/ScreenRecords): '+s.slice(6):s.startsWith('error')?'❌ تعذر التسجيل ('+s.slice(6)+') — ربما Knox يمنع تسجيل الشاشة':''};
+ const poll=async()=>{if(!card.isConnected)return clearInterval(iv);if(NAT)try{s=await q('state');if(s.startsWith('recording'))t0=+s.split(':')[1]}catch(e){}draw()};
+ btn.onclick=async()=>{if(NAT){if(s.startsWith('recording')){s='saving';draw();await q('stop')}else{s='asking';draw();s=await q('start')}return poll()}
+  if(mr)return mr.stop();
+  try{const d=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});ch=[];mr=new MediaRecorder(d);mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+   mr.onstop=()=>{d.getTracks().forEach(x=>x.stop());const a=E('a',{href:URL.createObjectURL(new Blob(ch,{type:'video/webm'})),download:'screen-'+Date.now()+'.webm'});a.click();mr=null;s='saved:'+a.download;draw()};
+   d.getVideoTracks()[0].onended=()=>mr&&mr.stop();mr.start();t0=Date.now();s='recording:'+t0;draw()}catch(e){s='error:'+(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia?'cancel':'unsupported');draw()}};
+ m.append(card);iv=setInterval(poll,1000);poll()}
 /* ---------- التطبيقات الأخيرة ---------- */
-let BFS=null,BREC=0,BMR=null;const RC={},rl=()=>RC[cur.id]||(RC[cur.id]=[]);
+let BFS=null;const RC={},rl=()=>RC[cur.id]||(RC[cur.id]=[]);
 function rcAdd(n,mk,f){if(!cur)return;const l=rl(),i=l.findIndex(x=>x.n===n);if(i>=0)l.splice(i,1);l.unshift({n,mk,f});l.length=Math.min(l.length,10)}
 function rcClose(){const o=$('#rc');if(!o)return false;o.classList.add('o');setTimeout(()=>o.remove(),220);return true}
 const dis=(it,c)=>{c.classList.add('rm');setTimeout(()=>{c.remove();const l=rl(),i=l.indexOf(it);if(i>=0)l.splice(i,1);if(!l.length)rcClose()},250)};
